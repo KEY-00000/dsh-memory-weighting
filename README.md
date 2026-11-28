@@ -122,4 +122,5 @@ npm pack --dry-run
 
 - **0.1**：纯函数 + 存储契约 + 62 条测试（当前）。
 - **0.2（按需）**：可选 SQLite reference adapter、DSH 插件接入示例、TypeScript 类型声明。
+- **0.3（按需）**：SQLite 主库 + 年度副库冷热分层（见 [`docs/TIERING-PATTERN.md`](docs/TIERING-PATTERN.md)）——先以设计模式提供，有真实需求再抽成 `dsh-memory-tiering` 独立包。
 - 语义化版本；0.x 阶段 API 可能小改，1.0 前会先冻结接口并补迁移说明。

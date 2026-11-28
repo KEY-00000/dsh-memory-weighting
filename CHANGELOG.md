@@ -11,6 +11,7 @@
   - `src/review.js`：间隔复习排期、到期批次、prompt 构建、严格 JSON 解析、受限应用（delta / 日上限 / 保护 / human 只读）；
   - `src/weight-curve.js`：权重分布统计、每日快照、通胀/塌陷/同质化告警、CLI 文本与内联 SVG。
 - `docs/STORAGE-CONTRACT.md`：最小存储字段、两张审计表 DDL、adapter 接口、参考 SQL 与不变量。
+- `docs/TIERING-PATTERN.md`：SQLite 主库 + 年度副库冷热分层设计模式（copy→verify→delete、防抖、冷检索、events 归档、配置与抽取评估），不属于 0.1 运行时。
 - `example/in-memory.mjs`：零依赖全流程示例（编码 → 复习 → 衰减 → 到期回顾 → 应用 → 统计 → 告警）。
 - 62 条 `node:test` 纯函数测试（22 + 11 + 29），全部通过。
 

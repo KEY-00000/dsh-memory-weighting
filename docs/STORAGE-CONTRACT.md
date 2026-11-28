@@ -112,7 +112,13 @@ WHERE id=? AND (weight_updated_at IS ? OR weight_updated_at = ?);
 5. 所有「现在」由调用方传入（ISO 字符串），函数内部不读真实时钟。
 6. 所有写操作应带审计：`weight_reason`、`review_log`、快照；保证可回放/可解释。
 
-## 5. 可选的参考实现
+## 5. 可选：冷热分层（主库 + 年度副库）
+
+当记忆达到数万条 / events 明显膨胀时，可以在不改本库 API 的前提下加一层「主库热数据 + `archive/YYYY.sqlite` 冷数据」的存储架构：
+下沉条件用本库的 `weight` 与 `last_access`，冷检索命中后用 `rehearse()` 提升权重。
+完整的搬移协议（copy → verify → delete）、清单表、防抖、冷检索预算与事件归档见 [`TIERING-PATTERN.md`](TIERING-PATTERN.md)。
+
+## 6. 可选的参考实现
 
 本仓库 `example/in-memory.mjs` 是一个零依赖的内存实现（数组 + 简单方法），演示
 「编码 → 复习 → 衰减 → 到期回顾 → 应用 → 统计 → 快照 → 告警」全流程；可直接复制成你的
