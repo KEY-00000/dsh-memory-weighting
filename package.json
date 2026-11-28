@@ -23,6 +23,8 @@
   },
   "scripts": {
     "test": "node --test",
+    "demo": "node example/in-memory.mjs",
+    "demo:sqlite": "node example/sqlite-demo.mjs",
     "pack:check": "npm pack --dry-run"
   },
   "repository": {

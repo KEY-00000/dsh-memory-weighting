@@ -13,6 +13,7 @@
 - `docs/STORAGE-CONTRACT.md`：最小存储字段、两张审计表 DDL、adapter 接口、参考 SQL 与不变量。
 - `docs/TIERING-PATTERN.md`：SQLite 主库 + 年度副库冷热分层设计模式（copy→verify→delete、防抖、冷检索、events 归档、配置与抽取评估），不属于 0.1 运行时。
 - `example/in-memory.mjs`：零依赖全流程示例（编码 → 复习 → 衰减 → 到期回顾 → 应用 → 统计 → 告警）。
+- `example/sqlite-store.mjs` + `example/sqlite-demo.mjs`：`node:sqlite` 参考 adapter 与真实 SQLite 全流程 demo（需 Node >= 22.5）；不导出、不是运行时依赖。
 - 62 条 `node:test` 纯函数测试（22 + 11 + 29），全部通过。
 
 ### Notes

@@ -120,6 +120,12 @@ WHERE id=? AND (weight_updated_at IS ? OR weight_updated_at = ?);
 
 ## 6. 可选的参考实现
 
-本仓库 `example/in-memory.mjs` 是一个零依赖的内存实现（数组 + 简单方法），演示
-「编码 → 复习 → 衰减 → 到期回顾 → 应用 → 统计 → 快照 → 告警」全流程；可直接复制成你的
-SQLite/文件存储 adapter。
+本仓库提供两个参考实现：
+
+- `example/in-memory.mjs`：零依赖的内存实现（数组 + 简单方法），演示
+  「编码 → 复习 → 衰减 → 到期回顾 → 应用 → 统计 → 快照 → 告警」全流程；
+- `example/sqlite-store.mjs`：用 Node 内置 `node:sqlite` 实现本文的 SQLite 契约（包含 `dueForReview`、
+  带乐观并发的 `updateMemoryReview`、`review_log`、`weight_snapshots` 同日覆盖）；
+  `example/sqlite-demo.mjs` 跑通全流程（需要 Node >= 22.5）。
+
+两者都可直接复制成你自己的 adapter；核心库不依赖它们。
