@@ -1,6 +1,6 @@
 {
   "name": "dsh-memory-weighting",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Governed memory weighting, natural forgetting and spaced review for agent memory — pure functions, zero dependencies, MIT.",
   "type": "module",
   "main": "./src/index.js",
@@ -8,7 +8,8 @@
     ".": "./src/index.js",
     "./weight": "./src/weight.js",
     "./review": "./src/review.js",
-    "./curve": "./src/weight-curve.js"
+    "./curve": "./src/weight-curve.js",
+    "./sqlite": "./src/sqlite.js"
   },
   "files": [
     "src",
@@ -25,7 +26,8 @@
     "test": "node --test",
     "demo": "node example/in-memory.mjs",
     "demo:sqlite": "node example/sqlite-demo.mjs",
-    "pack:check": "npm pack --dry-run"
+    "pack:check": "npm pack --dry-run",
+    "test:sqlite": "node --test test/sqlite.test.mjs"
   },
   "repository": {
     "type": "git",

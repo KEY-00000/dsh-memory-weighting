@@ -1,5 +1,7 @@
-// 参考 SQLite adapter（Node >= 22.5 的 node:sqlite），实现 docs/STORAGE-CONTRACT.md 的最小接口。
-// 仅用于示例/参考：不是 npm 依赖、不导出到主入口；生产使用请按自己的 schema/迁移策略改写。
+// 可选 SQLite adapter（Node >= 22.5 的 node:sqlite），实现 docs/STORAGE-CONTRACT.md 的核心接口。
+// 通过子路径导入：import { SqliteMemoryStore } from 'dsh-memory-weighting/sqlite'
+// 主入口（index.js）不加载本模块，纯函数用户无需安装/启用 SQLite。
+// 生产使用请按自己的 schema/迁移策略改写；本模块只覆盖权重/复习/曲线所需的最小表。
 import fs from 'node:fs'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'

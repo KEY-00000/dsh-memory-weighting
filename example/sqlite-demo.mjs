@@ -15,7 +15,7 @@ import {
   weightAfterDays,
   weightStats,
 } from '../src/index.js'
-import { SqliteMemoryStore } from './sqlite-store.mjs'
+import { SqliteMemoryStore } from '../src/sqlite.js'
 
 const NOW = '2026-11-28T00:00:00.000Z'
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mw-sqlite-demo-'))
